@@ -20,6 +20,44 @@
   <router-view />
 </template>
 
+<script>
+export default {
+  name: "Navbar",
+  data() {
+    return {
+      isLoggedIn: false,
+    };
+  },
+  mounted() {
+    // ตรวจสอบสถานะเมื่อโหลดหน้า
+    this.checkLogin();
+  },
+  methods: {
+    checkLogin() {
+      this.isLoggedIn = localStorage.getItem("adminLogin") === "true";
+    },
+    logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        // เคลียร์ข้อมูลทั้งหมดที่เกี่ยวข้องกับการล็อกอิน
+        localStorage.removeItem("adminLogin");
+        localStorage.removeItem("username");
+        localStorage.removeItem("token");
+        this.isLoggedIn = false;
+
+        // กลับไปหน้าเมนูหลัก
+        this.$router.push("/");
+      }
+    },
+  },
+  watch: {
+    // เมื่อเปลี่ยนเส้นทาง ให้ตรวจสอบสถานะการล็อกอินใหม่
+    $route() {
+      this.checkLogin();
+    },
+  },
+};
+</script>
+
 // ...existing code...
 <style>
 /* Global background for entire site */
